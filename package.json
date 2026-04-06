@@ -1,0 +1,29 @@
+{
+  "name": "topstepx-mcp",
+  "version": "1.0.0",
+  "description": "AI-assisted TopStepX trading — connect Claude Code to your TopStepX account for demo and live futures trading automation",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/server.ts",
+    "start": "node dist/server.js",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest"
+  },
+  "keywords": ["mcp", "topstepx", "tradingview", "futures", "trading", "claude"],
+  "author": "tradesdontlie",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@microsoft/signalr": "^8.0.7",
+    "zod": "^3.23.8",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "tsx": "^4.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
