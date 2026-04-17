@@ -81,6 +81,7 @@ export interface Trade {
   price: number;
   profitAndLoss: number | null;
   fees: number;
+  commissions: number;
   side: number;
   size: number;
   voided: boolean;
@@ -237,7 +238,7 @@ class TopStepXClient {
   // ─── Positions ───────────────────────────────────────────────────────────
 
   async searchPositions(accountId: number): Promise<Position[]> {
-    const res = await this.post<{ positions: Position[] }>('/Position/search', { accountId });
+    const res = await this.post<{ positions: Position[] }>('/Position/searchOpen', { accountId });
     return res.positions ?? [];
   }
 
