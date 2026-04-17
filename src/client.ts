@@ -237,7 +237,7 @@ class TopStepXClient {
   // ─── Positions ───────────────────────────────────────────────────────────
 
   async searchPositions(accountId: number): Promise<Position[]> {
-    const res = await this.post<{ positions: Position[] }>('/Position/search', { accountId });
+    const res = await this.post<{ positions: Position[] }>('/Position/searchOpen', { accountId });
     return res.positions ?? [];
   }
 
