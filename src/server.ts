@@ -622,14 +622,16 @@ server.registerTool(
 
       let totalPnl = 0;
       let totalFees = 0;
+      let totalCommissions = 0;
       const lines = trades.map((t) => {
         if (t.profitAndLoss != null) totalPnl += t.profitAndLoss;
         totalFees += t.fees;
+        totalCommissions += t.commissions ?? 0;
         return [
           `Trade #${t.id} — ${t.contractId}`,
           `  Side:  ${t.side === 0 ? 'Buy' : 'Sell'} | Size: ${t.size}`,
           `  Price: ${t.price}`,
-          `  P&L:   ${formatPnl(t.profitAndLoss)} | Fees: $${t.fees.toFixed(2)}`,
+          `  P&L:   ${formatPnl(t.profitAndLoss)} | Comm: $${(t.commissions ?? 0).toFixed(2)} | Fees: $${t.fees.toFixed(2)}`,
           `  Time:  ${formatTimestamp(t.creationTimestamp)}`,
           t.voided ? '  ⚠️ VOIDED' : '',
         ]
@@ -640,8 +642,9 @@ server.registerTool(
       const summary = [
         `${trades.length} trade(s)`,
         `Total P&L: ${formatPnl(totalPnl)}`,
+        `Total Comm: $${totalCommissions.toFixed(2)}`,
         `Total Fees: $${totalFees.toFixed(2)}`,
-        `Net: ${formatPnl(totalPnl - totalFees)}`,
+        `Net: ${formatPnl(totalPnl - totalFees - totalCommissions)}`,
       ].join(' | ');
 
       return {

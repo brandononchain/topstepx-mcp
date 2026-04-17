@@ -81,6 +81,7 @@ export interface Trade {
   price: number;
   profitAndLoss: number | null;
   fees: number;
+  commissions: number;
   side: number;
   size: number;
   voided: boolean;
